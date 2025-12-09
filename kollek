@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8" />
+    <title>PC Hissələri Mağazası - Dark Mode</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap (CSS) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+        :root {
+            --bg-main: #050816;
+            --bg-card: #0b1120;
+            --bg-card-soft: #111827;
+            --text-main: #e5e7eb;
+            --accent: #3b82f6;
+            --accent-soft: #1d4ed8;
+            --border-soft: #374151;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                sans-serif;
+            background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar-dark {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+        }
+
+        .navbar-brand span {
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+
+        .nav-cart-btn {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 999px;
+            font-size: 11px;
+            padding: 2px 6px;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        /* Hero section */
+        .hero-section {
+            padding: 40px 0 20px;
+        }
+
+        .hero-card {
+            background: radial-gradient(circle at top left, #1f2937, #020617);
+            border-radius: 24px;
+            padding: 28px 24px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.8);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(15, 118, 110, 0.08);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            font-size: 13px;
+            color: #6ee7b7;
+        }
+
+        .hero-badge span {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .hero-title {
+            font-size: clamp(26px, 3vw, 34px);
+            font-weight: 700;
+            margin: 14px 0 6px;
+        }
+
+        .hero-subtitle {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        .hero-pill-row {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hero-pill {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        /* Section titles */
+        .section-title {
+            margin: 24px 0 10px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            border: 1px solid rgba(55, 65, 81, 0.7);
+            color: var(--text-main);
+            overflow: hidden;
+            transition: transform .16s ease-out, box-shadow .16s ease-out, border-color .16s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.9);
+            border-color: rgba(96, 165, 250, 0.9);
+        }
+
+        .card-img-top {
+            max-height: 170px;
+            object-fit: cover;
+            background: #020617;
+        }
+
+        .card-body {
+            padding: 12px 14px 14px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .card-text {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        .badge-cat {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-soft), #4f46e5);
+        }
+
+        .btn-outline-light {
+            border-color: rgba(148, 163, 184, 0.8);
+        }
+
+        /* Filters */
+        .filter-bar {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 18px;
+            padding: 12px 14px;
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            margin-bottom: 16px;
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            background-color: #020617 !important;
+            border: 1px solid rgba(55, 65, 81, 0.9) !important;
+            color: var(--text-main) !important;
+            font-size: 13px;
+        }
+
+        .filter-bar input::placeholder {
+            color: #6b7280;
+        }
+
+        .filter-bar label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        /* Featured */
+        .featured-strip {
+            border-radius: 18px;
+            padding: 10px 12px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 64, 175, 0.95));
+            border: 1px solid rgba(59, 130, 246, 0.7);
+            margin-top: 12px;
+        }
+
+        .featured-strip h5 {
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .featured-strip small {
+            opacity: 0.85;
+        }
+
+        footer {
+            margin-top: 32px;
+            padding: 16px 0 10px;
+            font-size: 12px;
+            color: #9ca3af;
+            text-align: center;
+            border-top: 1px solid rgba(31, 41, 55, 0.9);
+            background: radial-gradient(circle at top, #020617, #000);
+        }
+
+        @media (max-width: 767px) {
+            .hero-card {
+                padding: 18px 16px;
+            }
+
+            .filter-bar {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark navbar-expand-lg sticky-top">
+    <div class="container-fluid px-3 px-md-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+            <span>PC<span style="color:#38bdf8;">Store</span></span>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-2">
+            <!-- İstifadəçi məlumatları / login-logout / satıcı paneli -->
+            <div id="user-area"></div>
+
+            <div style="font-size:12px; opacity:.8;">
+                Ümumi: $<span id="cart-total-small">0</span>
+            </div>
+
+            <button class="btn btn-outline-light btn-sm nav-cart-btn" onclick="openDrawerCart()">
+                Səbət
+                <span id="cart-count" class="cart-badge">0</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container py-3 py-md-4">
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="hero-card">
+            <div class="d-md-flex align-items-center justify-content-between">
+                <div class="mb-3 mb-md-0">
+                    <div class="hero-badge">
+                        <span></span>
+                        Real-time PC hissələri mağazası
+                    </div>
+                    <h1 class="hero-title">
+                        Öz <span style="color:#38bdf8;">Gaming PC</span> konfiqurasiyanı buradan yığ.
+                    </h1>
+                    <p class="hero-subtitle">
+                        GPU, CPU, RAM, SSD, anakart və daha artığı – səbətə əlavə et, qiyməti
+                        real vaxtda gör. LocalStorage ilə yadda saxlanır.
+                    </p>
+
+                    <div class="hero-pill-row">
+                        <div class="hero-pill">RTX 40 seriyası</div>
+                        <div class="hero-pill">Ryzen 7000</div>
+                        <div class="hero-pill">DDR5 yaddaş</div>
+                        <div class="hero-pill">NVMe SSD</div>
+                    </div>
+                </div>
+
+                <div class="text-md-end">
+                    <button class="btn btn-primary btn-sm mb-2" onclick="openDrawerCart()">
+                        Səbətə bax
+                    </button>
+                    <div style="font-size:12px; opacity:.8;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-strip mt-3">
+                <div class="row align-items-center g-2">
+                    <div class="col-12 col-md-3">
+                        <h5>Populyar məhsullar</h5>
+                        <small>Ən çox diqqət çəkən hissələr</small>
+                    </div>
+                    <div class="col-12 col-md-9">
+                        <div id="featured-products" class="row g-2 g-md-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <section>
+        <div class="filter-bar">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-md-5">
+                    <label for="search-input" class="form-label">Axtarış</label>
+                    <input id="search-input" type="text" class="form-control form-control-sm"
+                           placeholder="Məs: RTX, Ryzen, SSD..." />
+                </div>
+                <div class="col-6 col-md-3">
+                    <label for="category-filter" class="form-label">Kateqoriya</label>
+                    <select id="category-filter" class="form-select form-select-sm">
+                        <option value="all">Hamısı</option>
+                        <option value="GPU">GPU</option>
+                        <option value="CPU">CPU</option>
+                        <option value="RAM">RAM</option>
+                        <option value="Storage">Storage</option>
+                        <option value="Motherboard">Motherboard</option>
+                        <option value="PSU">PSU</option>
+                        <option value="Case">Case</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-2">
+                    <label for="sort-filter" class="form-label">Sort</label>
+                    <select id="sort-filter" class="form-select form-select-sm">
+                        <option value="default">Standart</option>
+                        <option value="price-asc">Qiymət ↑</option>
+                        <option value="price-desc">Qiymət ↓</option>
+                        <option value="name-asc">Ad A–Z</option>
+                        <option value="name-desc">Ad Z–A</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-2 d-flex justify-content-md-end">
+                    <button class="btn btn-outline-light btn-sm w-100 mt-1 mt-md-0"
+                            onclick="resetFilters()">
+                        Filtrləri sıfırla
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS GRID -->
+    <section>
+        <h2 class="section-title">Bütün məhsullar</h2>
+        <div id="products-container" class="row g-3 g-md-4">
+            <!-- JS ilə dolacaq -->
+        </div>
+    </section>
+</div>
+
+<footer>
+    Demo PC mağazası · Səbət və məhsullar brauzer LocalStorage-da saxlanılır.
+</footer>
+
+<!-- ==== JS LOGIKA ==== -->
+<script>
+    // ==== Məhsul bazası (default) ====
+    const baseProducts = [
+        { id: 1, name: "NVIDIA RTX 4080", price: 1199, category: "GPU", image: "https://via.placeholder.com/400x250?text=RTX+4080", specs: "16GB GDDR6X, 3584 CUDA Cores, Ray Tracing" },
+        { id: 2, name: "NVIDIA RTX 4070 Ti", price: 899, category: "GPU", image: "https://via.placeholder.com/400x250?text=RTX+4070+Ti", specs: "12GB GDDR6X, 7680 CUDA Cores, DLSS 3" },
+        { id: 3, name: "AMD RX 7900 XT", price: 999, category: "GPU", image: "https://via.placeholder.com/400x250?text=RX+7900+XT", specs: "20GB GDDR6, 5376 Stream Processors, FSR 2" },
+        { id: 4, name: "Intel Core i9-14900K", price: 599, category: "CPU", image: "https://via.placeholder.com/400x250?text=Core+i9", specs: "24 Cores, 32 Threads, 5.8 GHz Boost" },
+        { id: 5, name: "Intel Core i7-13700K", price: 429, category: "CPU", image: "https://via.placeholder.com/400x250?text=Core+i7", specs: "16 Cores, 24 Threads, 5.4 GHz Boost" },
+        { id: 6, name: "AMD Ryzen 9 7950X", price: 549, category: "CPU", image: "https://via.placeholder.com/400x250?text=Ryzen+9", specs: "16 Cores, 32 Threads, 5.7 GHz Boost" },
+        { id: 7, name: "Corsair Vengeance 16GB DDR4", price: 79, category: "RAM", image: "https://via.placeholder.com/400x250?text=16GB+DDR4", specs: "3200MHz, CL16, Dual Channel" },
+        { id: 8, name: "Corsair Vengeance 32GB DDR5", price: 189, category: "RAM", image: "https://via.placeholder.com/400x250?text=32GB+DDR5", specs: "5600MHz, CL36, Dual Channel" },
+        { id: 9, name: "Samsung 970 EVO 1TB NVMe SSD", price: 129, category: "Storage", image: "https://via.placeholder.com/400x250?text=1TB+NVMe", specs: "3500MB/s Read, PCIe 3.0" },
+        { id: 10, name: "Seagate Barracuda 2TB HDD", price: 79, category: "Storage", image: "https://via.placeholder.com/400x250?text=2TB+HDD", specs: "7200RPM, 256MB Cache" },
+        { id: 11, name: "MSI B650 Motherboard", price: 199, category: "Motherboard", image: "https://via.placeholder.com/400x250?text=MSI+B650", specs: "AM5 Socket, PCIe 5.0, WiFi 6E" },
+        { id: 12, name: "ASUS Z790 Motherboard", price: 289, category: "Motherboard", image: "https://via.placeholder.com/400x250?text=ASUS+Z790", specs: "LGA 1700, PCIe 5.0, Thunderbolt 4" },
+        { id: 13, name: "Corsair RM750x PSU 750W", price: 129, category: "PSU", image: "https://via.placeholder.com/400x250?text=750W+PSU", specs: "80+ Gold, Modular, Quiet" },
+        { id: 14, name: "Cooler Master 650W PSU", price: 89, category: "PSU", image: "https://via.placeholder.com/400x250?text=650W+PSU", specs: "80+ Bronze, Non-Modular" },
+        { id: 15, name: "NZXT H510 Case", price: 99, category: "Case", image: "https://via.placeholder.com/400x250?text=NZXT+H510", specs: "Mid Tower, Tempered Glass, RGB" },
+        { id: 16, name: "Lian Li O11 Dynamic Case", price: 159, category: "Case", image: "https://via.placeholder.com/400x250?text=O11+Dynamic", specs: "Mid Tower, Dual Chamber, Excellent Airflow" }
+    ];
+
+    // ---- Məhsullar üçün LocalStorage helper-ləri ----
+    function getCustomProducts() {
+        try {
+            return JSON.parse(localStorage.getItem("customProducts") || "[]");
+        } catch (e) {
+            console.warn("localStorage not available:", e);
+            return [];
+        }
+    }
+
+    function saveCustomProducts(list) {
+        try {
+            localStorage.setItem("customProducts", JSON.stringify(list));
+        } catch (e) {
+            console.warn("Could not save custom products:", e);
+        }
+    }
+
+    function getAllProducts() {
+        return [...baseProducts, ...getCustomProducts()];
+    }
+
+    // ---- Satıcılar üçün LocalStorage helper-ləri ----
+    function getSellers() {
+        try {
+            return JSON.parse(localStorage.getItem("sellers") || "[]");
+        } catch (e) {
+            console.warn("localStorage sellers error:", e);
+            return [];
+        }
+    }
+
+    function saveSellers(list) {
+        try {
+            localStorage.setItem("sellers", JSON.stringify(list));
+        } catch (e) {
+            console.warn("Could not save sellers:", e);
+        }
+    }
+
+    function getCurrentSellerId() {
+        try {
+            return localStorage.getItem("currentSellerId");
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function setCurrentSellerId(id) {
+        try {
+            if (id === null) {
+                localStorage.removeItem("currentSellerId");
+            } else {
+                localStorage.setItem("currentSellerId", id);
+            }
+        } catch (e) {
+            console.warn("Could not set current seller id:", e);
+        }
+    }
+
+    function getCurrentSeller() {
+        const id = getCurrentSellerId();
+        if (!id) return null;
+        return getSellers().find(s => s.id === id) || null;
+    }
+
+    // ---- İstifadəçilər (buyer + seller) üçün LocalStorage helper-ləri ----
+    function getUsers() {
+        try {
+            return JSON.parse(localStorage.getItem("users") || "[]");
+        } catch (e) {
+            console.warn("users localStorage error:", e);
+            return [];
+        }
+    }
+
+    function saveUsers(list) {
+        try {
+            localStorage.setItem("users", JSON.stringify(list));
+        } catch (e) {
+            console.warn("Could not save users:", e);
+        }
+    }
+
+    function getCurrentUserId() {
+        try {
+            return localStorage.getItem("currentUserId");
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function setCurrentUserId(id) {
+        try {
+            if (id === null) {
+                localStorage.removeItem("currentUserId");
+            } else {
+                localStorage.setItem("currentUserId", id);
+            }
+        } catch (e) {
+            console.warn("Could not set currentUserId:", e);
+        }
+    }
+
+    function getCurrentUser() {
+        const id = getCurrentUserId();
+        if (!id) return null;
+        return getUsers().find(u => u.id === id) || null;
+    }
+
+    // Yeni məhsullar üçün unikal ID
+    function getNextProductId() {
+        let next = 1000;
+        try {
+            const stored = localStorage.getItem("nextProductId");
+            if (stored) {
+                const n = parseInt(stored, 10);
+                if (!isNaN(n)) next = n;
+            }
+            localStorage.setItem("nextProductId", String(next + 1));
+        } catch (e) {
+            console.warn("nextProductId error:", e);
+        }
+        return next;
+    }
+
+    // ---- Səbət funksiyaları ----
+    function getCart() {
+        try {
+            return JSON.parse(localStorage.getItem("cart") || "[]");
+        } catch (e) {
+            console.warn("localStorage not available:", e);
+            return [];
+        }
+    }
+
+    function saveCart(cart) {
+        try {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        } catch (e) {
+            console.warn("Could not save cart:", e);
+        }
+        updateCartCount();
+        updateCartSummary();
+        renderDrawerCart();
+    }
+
+    function addToCart(id) {
+        const cart = getCart();
+        const item = cart.find(i => i.id === id);
+        if (item) {
+            item.qty++;
+        } else {
+            cart.push({ id, qty: 1 });
+        }
+        saveCart(cart);
+        alert("Məhsul səbətə əlavə olundu");
+    }
+
+    function removeFromCart(id) {
+        let cart = getCart();
+        cart = cart.filter(i => i.id !== id);
+        saveCart(cart);
+    }
+
+    function updateQuantity(id, delta) {
+        let cart = getCart();
+        const item = cart.find(i => i.id === id);
+        if (item) {
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            saveCart(cart);
+            renderDrawerCart();
+        }
+    }
+
+    function updateCartCount() {
+        const span = document.getElementById("cart-count");
+        if (!span) return;
+        const cart = getCart();
+        const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+        span.textContent = totalCount;
+    }
+
+    function updateCartSummary() {
+        const cart = getCart();
+        const all = getAllProducts();
+        const total = cart.reduce((sum, item) => {
+            const p = all.find(prod => prod.id === item.id);
+            return sum + (p ? p.price * item.qty : 0);
+        }, 0);
+
+        const small = document.getElementById("cart-total-small");
+        if (small) {
+            small.textContent = total.toFixed(2);
+        }
+    }
+
+    // ---- Drawer Cart (Right Panel) ----
+    function createDrawerCart() {
+        if (document.getElementById("drawer-cart-wrapper")) return;
+
+        const wrapper = document.createElement("div");
+        wrapper.id = "drawer-cart-wrapper";
+        wrapper.innerHTML = `
+            <div id="drawer-overlay" onclick="closeDrawerCart()"></div>
+            <div id="drawer-cart">
+                <div id="drawer-content">
+                    <div class="drawer-header">
+                        <h3>Səbət</h3>
+                        <button onclick="closeDrawerCart()">×</button>
+                    </div>
+                    <div id="drawer-items"></div>
+                    <div class="drawer-footer">
+                        <p>Ümumi: $<span id="drawer-total">0</span></p>
+                        <button class="btn btn-success btn-sm w-100" onclick="checkout()">Checkout (Demo)</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(wrapper);
+
+        const style = document.createElement("style");
+        style.textContent = `
+            #drawer-overlay {
+                position: fixed;
+                inset: 0;
+                background: rgba(15,23,42,0.75);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity .2s ease;
+                z-index: 1040;
+            }
+            #drawer-cart {
+                position: fixed;
+                top: 0;
+                right: -420px;
+                width: 360px;
+                max-width: 100%;
+                height: 100%;
+                background: #020617;
+                box-shadow: -10px 0 40px rgba(15,23,42,1);
+                transition: right 0.28s ease-in-out;
+                z-index: 1050;
+                border-left: 1px solid rgba(55,65,81,0.9);
+                color: #e5e7eb;
+            }
+            #drawer-cart.open {
+                right: 0;
+            }
+            #drawer-cart.open ~ #drawer-overlay,
+            #drawer-overlay.open {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            #drawer-content {
+                padding: 16px 16px 12px;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+            .drawer-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid rgba(55,65,81,0.9);
+                padding-bottom: 8px;
+                margin-bottom: 8px;
+            }
+            .drawer-header h3 {
+                font-size: 18px;
+                margin: 0;
+            }
+            .drawer-header button {
+                background: none;
+                border: none;
+                font-size: 26px;
+                cursor: pointer;
+                color: #e5e7eb;
+            }
+            #drawer-items {
+                flex: 1;
+                overflow-y: auto;
+                margin: 8px 0 10px;
+                padding-right: 4px;
+            }
+            .drawer-item {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+                padding: 8px;
+                border-radius: 10px;
+                background: #020617;
+                border: 1px solid rgba(55,65,81,0.9);
+            }
+            .drawer-item img {
+                width: 52px;
+                height: 52px;
+                object-fit: cover;
+                border-radius: 10px;
+                margin-right: 10px;
+                background:#000;
+            }
+            .drawer-item-details h5 {
+                font-size: 13px;
+                margin: 0 0 2px;
+            }
+            .drawer-item-details p {
+                font-size: 12px;
+                margin: 0;
+                opacity: .85;
+            }
+            .drawer-item-details {
+                flex: 1;
+            }
+            .drawer-item-controls {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 4px;
+            }
+            .drawer-item-controls button {
+                border-radius: 999px;
+                font-size: 11px;
+                padding: 2px 8px;
+            }
+            .drawer-footer {
+                border-top: 1px solid rgba(55,65,81,0.9);
+                padding-top: 6px;
+                text-align: center;
+                font-size: 14px;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function openDrawerCart() {
+        createDrawerCart();
+        const drawer = document.getElementById("drawer-cart");
+        const overlay = document.getElementById("drawer-overlay");
+        if (drawer) drawer.classList.add("open");
+        if (overlay) overlay.classList.add("open");
+        renderDrawerCart();
+    }
+
+    function closeDrawerCart() {
+        const drawer = document.getElementById("drawer-cart");
+        const overlay = document.getElementById("drawer-overlay");
+        if (drawer) drawer.classList.remove("open");
+        if (overlay) overlay.classList.remove("open");
+    }
+
+    function renderDrawerCart() {
+        const container = document.getElementById("drawer-items");
+        const totalSpan = document.getElementById("drawer-total");
+        if (!container || !totalSpan) return;
+
+        const cart = getCart();
+        const all = getAllProducts();
+        container.innerHTML = "";
+        let total = 0;
+
+        cart.forEach(item => {
+            const product = all.find(p => p.id === item.id);
+            if (!product) return;
+
+            const lineTotal = product.price * item.qty;
+            total += lineTotal;
+
+            const itemDiv = document.createElement("div");
+            itemDiv.className = "drawer-item";
+            itemDiv.innerHTML = `
+                <img src="${product.image}" alt="${product.name}">
+                <div class="drawer-item-details">
+                    <h5>${product.name}</h5>
+                    <p>$${product.price} x ${item.qty} = $${lineTotal.toFixed(2)}</p>
+                </div>
+                <div class="drawer-item-controls">
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button class="btn btn-outline-light" onclick="updateQuantity(${product.id}, -1)">-</button>
+                        <button class="btn btn-outline-light" disabled>${item.qty}</button>
+                        <button class="btn btn-outline-light" onclick="updateQuantity(${product.id}, 1)">+</button>
+                    </div>
+                    <button class="btn btn-sm btn-danger mt-1" onclick="removeFromCart(${product.id})">Sil</button>
+                </div>
+            `;
+            container.appendChild(itemDiv);
+        });
+
+        totalSpan.textContent = total.toFixed(2);
+    }
+
+    function checkout() {
+        const cart = getCart();
+        if (cart.length === 0) {
+            alert("Səbət boşdur.");
+            return;
+        }
+        const total = cart.reduce((sum, item) => {
+            const product = getAllProducts().find(p => p.id === item.id);
+            return sum + (product ? product.price * item.qty : 0);
+        }, 0);
+        alert(`Checkout demo: Ümumi $${total.toFixed(2)}\n(Bu yalnız demo rejimidir)`);
+        saveCart([]);
+        closeDrawerCart();
+    }
+
+    // ---- Product Details Modal ----
+    function createProductModal() {
+        if (document.getElementById("product-modal")) return;
+
+        const modal = document.createElement("div");
+        modal.id = "product-modal";
+        modal.innerHTML = `
+            <div id="modal-overlay" onclick="closeProductModal()"></div>
+            <div id="modal-content">
+                <span id="modal-close" onclick="closeProductModal()">&times;</span>
+                <img id="modal-image" src="" alt="">
+                <h2 id="modal-title"></h2>
+                <p id="modal-category"></p>
+                <p id="modal-price"></p>
+                <p id="modal-specs"></p>
+                <p id="modal-seller"></p>
+                <button id="modal-add-to-cart" class="btn btn-primary btn-sm">Səbətə əlavə et</button>
+            </div>
+        `;
+        document.body.appendChild(modal);
+
+        const style = document.createElement("style");
+        style.textContent = `
+            #product-modal {
+                display: none;
+                position: fixed;
+                z-index: 1100;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+            }
+            #modal-overlay {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background: rgba(15,23,42,0.85);
+            }
+            #modal-content {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: #020617;
+                padding: 18px 16px 16px;
+                border-radius: 18px;
+                max-width: 520px;
+                width: 92%;
+                text-align: center;
+                border: 1px solid rgba(55,65,81,0.9);
+                box-shadow: 0 20px 50px rgba(15,23,42,1);
+                color: #e5e7eb;
+            }
+            #modal-close {
+                position: absolute;
+                top: 8px;
+                right: 12px;
+                font-size: 26px;
+                cursor: pointer;
+            }
+            #modal-image {
+                width: 100%;
+                max-height: 260px;
+                object-fit: cover;
+                margin-bottom: 12px;
+                border-radius: 12px;
+                background:#000;
+            }
+            #modal-title {
+                font-size: 20px;
+                margin-bottom: 4px;
+            }
+            #modal-category,
+            #modal-price,
+            #modal-specs,
+            #modal-seller {
+                font-size: 13px;
+                margin-bottom: 4px;
+                opacity: .9;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function openProductModal(product) {
+        createProductModal();
+        document.getElementById("modal-image").src = product.image;
+        document.getElementById("modal-title").textContent = product.name;
+        document.getElementById("modal-category").textContent = `Kateqoriya: ${product.category}`;
+        document.getElementById("modal-price").textContent = `Qiymət: $${product.price}`;
+        document.getElementById("modal-specs").textContent = `Texniki göstəricilər: ${product.specs}`;
+        document.getElementById("modal-seller").textContent = product.sellerName
+            ? `Satıcı: ${product.sellerName}`
+            : "Satıcı: Rəsmi PCStore";
+        document.getElementById("modal-add-to-cart").onclick = () => {
+            addToCart(product.id);
+            closeProductModal();
+        };
+        document.getElementById("product-modal").style.display = "block";
+    }
+
+    function closeProductModal() {
+        const modal = document.getElementById("product-modal");
+        if (modal) modal.style.display = "none";
+    }
+
+    // ---- İstifadəçi Auth Modal (Giriş / Qeydiyyat + rol seçimi) ----
+    let authMode = "register"; // "login" | "register"
+    let authSelectedRole = null; // "buyer" | "seller"
+
+    function createAuthModal() {
+        if (document.getElementById("auth-modal")) return;
+
+        const wrapper = document.createElement("div");
+        wrapper.id = "auth-modal";
+        wrapper.innerHTML = `
+            <div id="auth-overlay"></div>
+            <div id="auth-content">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3 id="auth-title" class="mb-0" style="font-size:18px;">Xoş gəlmisiniz</h3>
+                    <button type="button" id="auth-close-btn" style="background:none;border:none;font-size:22px;color:#e5e7eb;">&times;</button>
+                </div>
+
+                <div class="btn-group btn-group-sm mb-3" role="group">
+                    <button type="button" class="btn btn-light" id="auth-tab-login">Giriş</button>
+                    <button type="button" class="btn btn-outline-light" id="auth-tab-register">Qeydiyyat</button>
+                </div>
+
+                <div id="auth-login-section">
+                    <form id="auth-login-form">
+                        <div class="mb-2">
+                            <label class="form-label" style="font-size:12px;">Email</label>
+                            <input type="email" class="form-control form-control-sm" id="auth-login-email" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label" style="font-size:12px;">Şifrə</label>
+                            <input type="password" class="form-control form-control-sm" id="auth-login-password" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100 mt-1">Daxil ol</button>
+                    </form>
+                </div>
+
+                <div id="auth-register-section" style="display:none;">
+                    <p id="auth-register-subtitle" class="mb-2" style="font-size:13px; opacity:.8;">
+                        Rol seçin:
+                    </p>
+                    <div class="d-flex flex-column flex-md-row gap-2 mb-3">
+                        <button type="button" class="btn btn-outline-light btn-sm flex-fill" id="auth-role-buyer">
+                            Alıcı
+                        </button>
+                        <button type="button" class="btn btn-outline-light btn-sm flex-fill" id="auth-role-seller">
+                            Satıcı
+                        </button>
+                    </div>
+
+                    <form id="auth-register-form">
+                        <div class="mb-2">
+                            <label class="form-label" style="font-size:12px;">Adınız</label>
+                            <input type="text" class="form-control form-control-sm" id="auth-reg-name" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label" style="font-size:12px;">Email</label>
+                            <input type="email" class="form-control form-control-sm" id="auth-reg-email" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label" style="font-size:12px;">Şifrə</label>
+                            <input type="password" class="form-control form-control-sm" id="auth-reg-password" required />
+                        </div>
+                        <div class="mb-2" id="auth-seller-extra" style="display:none;">
+                            <label class="form-label" style="font-size:12px;">Mağaza adı (satıcılar üçün)</label>
+                            <input type="text" class="form-control form-control-sm" id="auth-reg-shop" />
+                        </div>
+                        <button type="submit" class="btn btn-success btn-sm w-100 mt-1">
+                            Qeydiyyatı tamamla
+                        </button>
+                    </form>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(wrapper);
+
+        const style = document.createElement("style");
+        style.textContent = `
+            #auth-modal {
+                position: fixed;
+                inset: 0;
+                z-index: 1300;
+                display: none;
+            }
+            #auth-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(15,23,42,0.9);
+            }
+            #auth-content {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: #020617;
+                border-radius: 18px;
+                border: 1px solid rgba(55,65,81,0.9);
+                padding: 18px 18px 14px;
+                width: 95%;
+                max-width: 420px;
+                box-shadow: 0 20px 60px rgba(15,23,42,1);
+                color: #e5e7eb;
+                font-size: 14px;
+            }
+            #auth-content input,
+            #auth-content textarea,
+            #auth-content select {
+                background-color: #020617;
+                border: 1px solid rgba(55,65,81,0.9);
+                color: #e5e7eb;
+                font-size: 13px;
+            }
+            #auth-content input::placeholder {
+                color: #6b7280;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Event-lər
+        document.getElementById("auth-close-btn").addEventListener("click", closeAuthModal);
+        document.getElementById("auth-overlay").addEventListener("click", closeAuthModal);
+
+        document.getElementById("auth-tab-login").addEventListener("click", () => {
+            setAuthTab("login");
+        });
+        document.getElementById("auth-tab-register").addEventListener("click", () => {
+            setAuthTab("register");
+        });
+
+        document.getElementById("auth-role-buyer").addEventListener("click", () => {
+            selectAuthRole("buyer");
+        });
+        document.getElementById("auth-role-seller").addEventListener("click", () => {
+            selectAuthRole("seller");
+        });
+
+        document.getElementById("auth-register-form").addEventListener("submit", handleRegisterSubmit);
+        document.getElementById("auth-login-form").addEventListener("submit", handleLoginSubmit);
+    }
+
+    function openAuthModal(mode = "login") {
+        createAuthModal();
+        const modal = document.getElementById("auth-modal");
+        if (!modal) return;
+        authSelectedRole = null;
+        selectAuthRole(null);
+        setAuthTab(mode);
+        modal.style.display = "block";
+    }
+
+    function closeAuthModal() {
+        const modal = document.getElementById("auth-modal");
+        if (modal) modal.style.display = "none";
+    }
+
+    function setAuthTab(mode) {
+        authMode = mode;
+
+        const loginSection = document.getElementById("auth-login-section");
+        const registerSection = document.getElementById("auth-register-section");
+        const tabLogin = document.getElementById("auth-tab-login");
+        const tabRegister = document.getElementById("auth-tab-register");
+        const title = document.getElementById("auth-title");
+
+        if (!loginSection || !registerSection || !tabLogin || !tabRegister || !title) return;
+
+        if (mode === "login") {
+            loginSection.style.display = "block";
+            registerSection.style.display = "none";
+            tabLogin.classList.add("btn-light");
+            tabLogin.classList.remove("btn-outline-light");
+            tabRegister.classList.remove("btn-light");
+            tabRegister.classList.add("btn-outline-light");
+            title.textContent = "Giriş";
+        } else {
+            loginSection.style.display = "none";
+            registerSection.style.display = "block";
+            tabRegister.classList.add("btn-light");
+            tabRegister.classList.remove("btn-outline-light");
+            tabLogin.classList.remove("btn-light");
+            tabLogin.classList.add("btn-outline-light");
+            title.textContent = "Qeydiyyat";
+        }
+    }
+
+    function selectAuthRole(role) {
+        authSelectedRole = role;
+        const btnBuyer = document.getElementById("auth-role-buyer");
+        const btnSeller = document.getElementById("auth-role-seller");
+        const sellerExtra = document.getElementById("auth-seller-extra");
+        if (!btnBuyer || !btnSeller || !sellerExtra) return;
+
+        if (role === "buyer") {
+            btnBuyer.classList.add("btn-light");
+            btnBuyer.classList.remove("btn-outline-light");
+            btnSeller.classList.remove("btn-light");
+            btnSeller.classList.add("btn-outline-light");
+            sellerExtra.style.display = "none";
+        } else if (role === "seller") {
+            btnSeller.classList.add("btn-light");
+            btnSeller.classList.remove("btn-outline-light");
+            btnBuyer.classList.remove("btn-light");
+            btnBuyer.classList.add("btn-outline-light");
+            sellerExtra.style.display = "block";
+        } else {
+            btnBuyer.classList.remove("btn-light");
+            btnBuyer.classList.add("btn-outline-light");
+            btnSeller.classList.remove("btn-light");
+            btnSeller.classList.add("btn-outline-light");
+            sellerExtra.style.display = "none";
+        }
+    }
+
+    function handleRegisterSubmit(e) {
+        e.preventDefault();
+        if (!authSelectedRole) {
+            alert("Əvvəl rol seçin (Alıcı və ya Satıcı).");
+            return;
+        }
+
+        const name = document.getElementById("auth-reg-name").value.trim();
+        const email = document.getElementById("auth-reg-email").value.trim().toLowerCase();
+        const password = document.getElementById("auth-reg-password").value;
+        const shop = document.getElementById("auth-reg-shop").value.trim();
+
+        if (!name || !email || !password) {
+            alert("Ad, email və şifrə mütləqdir.");
+            return;
+        }
+        if (authSelectedRole === "seller" && !shop) {
+            alert("Satıcı üçün mağaza adı da mütləqdir.");
+            return;
+        }
+
+        const users = getUsers();
+        if (users.some(u => u.email === email)) {
+            alert("Bu email ilə istifadəçi artıq mövcuddur.");
+            return;
+        }
+
+        const userId = "user-" + Date.now();
+        users.push({
+            id: userId,
+            name,
+            email,
+            password,
+            role: authSelectedRole
+        });
+        saveUsers(users);
+        setCurrentUserId(userId);
+
+        // Satıcı üçün ayrıca seller list-də də qeyd
+        if (authSelectedRole === "seller") {
+            const sellers = getSellers();
+            const sellerId = "seller-" + Date.now();
+            sellers.push({
+                id: sellerId,
+                name,
+                shop,
+                email,
+                password
+            });
+            saveSellers(sellers);
+            setCurrentSellerId(sellerId);
+        }
+
+        alert("Qeydiyyat tamamlandı.");
+        closeAuthModal();
+        updateUserUI();
+
+        // İlk dəfə gələndə satıcı seçibsə, istəyirsənsə avtomatik panel də aça bilər
+        // openSellerPanel(); // İstəsən bunu aktivləşdirə bilərsən
+    }
+
+    function handleLoginSubmit(e) {
+        e.preventDefault();
+        const email = document.getElementById("auth-login-email").value.trim().toLowerCase();
+        const password = document.getElementById("auth-login-password").value;
+
+        const users = getUsers();
+        const user = users.find(u => u.email === email && u.password === password);
+        if (!user) {
+            alert("Email və ya şifrə yanlışdır.");
+            return;
+        }
+
+        setCurrentUserId(user.id);
+
+        if (user.role === "seller") {
+            let sellers = getSellers();
+            let seller = sellers.find(s => s.email === user.email);
+            if (!seller) {
+                const sellerId = "seller-" + Date.now();
+                seller = {
+                    id: sellerId,
+                    name: user.name,
+                    shop: user.name + " Shop",
+                    email: user.email,
+                    password: user.password
+                };
+                sellers.push(seller);
+                saveSellers(sellers);
+            }
+            setCurrentSellerId(seller.id);
+        } else {
+            setCurrentSellerId(null);
+        }
+
+        alert("Xoş gəldiniz, " + user.name + "!");
+        closeAuthModal();
+        updateUserUI();
+    }
+
+    function logoutUser() {
+        setCurrentUserId(null);
+        setCurrentSellerId(null);
+        updateUserUI();
+        alert("Hesabdan çıxış etdiniz.");
+        openAuthModal("login");
+    }
+
+    function updateUserUI() {
+        const userArea = document.getElementById("user-area");
+        if (!userArea) return;
+
+        const user = getCurrentUser();
+        if (!user) {
+            userArea.innerHTML = `
+                <button class="btn btn-outline-light btn-sm" onclick="openAuthModal('register')">
+                    Giriş / Qeydiyyat
+                </button>
+            `;
+            return;
+        }
+
+        let roleText = user.role === "seller" ? "Satıcı" : "Alıcı";
+
+        userArea.innerHTML = `
+            <div class="d-flex align-items-center gap-2">
+                <span style="font-size:12px; opacity:.85;">
+                    ${roleText}: <strong>${user.name}</strong>
+                </span>
+                ${user.role === "seller"
+                    ? `<button class="btn btn-outline-light btn-sm" onclick="openSellerPanel()">Satıcı paneli</button>`
+                    : ""}
+                <button class="btn btn-outline-light btn-sm" onclick="logoutUser()">Çıxış</button>
+            </div>
+        `;
+    }
+
+    // ---- Satıcı Paneli (Seller Panel) – əvvəlki kimi, sadəcə global auth ilə də işləyir ----
+    function createSellerPanel() {
+        if (document.getElementById("seller-panel")) return;
+
+        const wrapper = document.createElement("div");
+        wrapper.id = "seller-panel";
+        wrapper.innerHTML = `
+            <div id="seller-overlay"></div>
+            <div id="seller-content">
+                <div class="seller-header">
+                    <h3>Satıcı paneli</h3>
+                    <button type="button" id="seller-close-btn">&times;</button>
+                </div>
+
+                <div id="seller-auth-section">
+                    <div class="btn-group btn-group-sm mb-2" role="group">
+                        <button type="button" class="btn btn-outline-light" id="seller-tab-login">Daxil ol</button>
+                        <button type="button" class="btn btn-outline-light" id="seller-tab-register">Qeydiyyat</button>
+                    </div>
+
+                    <form id="seller-login-form" class="seller-form">
+                        <div class="mb-2">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control form-control-sm" id="seller-login-email" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Şifrə</label>
+                            <input type="password" class="form-control form-control-sm" id="seller-login-password" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100 mt-1">Daxil ol</button>
+                    </form>
+
+                    <form id="seller-register-form" class="seller-form" style="display:none;">
+                        <div class="mb-2">
+                            <label class="form-label">Adınız</label>
+                            <input type="text" class="form-control form-control-sm" id="seller-reg-name" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Mağaza adı</label>
+                            <input type="text" class="form-control form-control-sm" id="seller-reg-shop" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control form-control-sm" id="seller-reg-email" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Şifrə</label>
+                            <input type="password" class="form-control form-control-sm" id="seller-reg-password" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm w-100 mt-1">Qeydiyyatdan keç</button>
+                    </form>
+                </div>
+
+                <div id="seller-dashboard" style="display:none;">
+                    <div id="seller-info" class="mb-3"></div>
+
+                    <form id="seller-product-form" class="seller-form border-top pt-2 mt-2">
+                        <input type="hidden" id="seller-product-id" />
+                        <h6 class="mb-2" id="seller-product-form-title">Yeni məhsul əlavə et</h6>
+                        <div class="mb-2">
+                            <label class="form-label">Məhsul adı</label>
+                            <input type="text" class="form-control form-control-sm" id="seller-prod-name" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Qiymət ($)</label>
+                            <input type="number" min="0" step="0.01" class="form-control form-control-sm" id="seller-prod-price" required />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Kateqoriya</label>
+                            <select class="form-select form-select-sm" id="seller-prod-category" required>
+                                <option value="">Seç...</option>
+                                <option value="GPU">GPU</option>
+                                <option value="CPU">CPU</option>
+                                <option value="RAM">RAM</option>
+                                <option value="Storage">Storage</option>
+                                <option value="Motherboard">Motherboard</option>
+                                <option value="PSU">PSU</option>
+                                <option value="Case">Case</option>
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Şəkil linki (URL)</label>
+                            <input type="text" class="form-control form-control-sm" id="seller-prod-image" placeholder="https://..." />
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Texniki göstəricilər</label>
+                            <textarea class="form-control form-control-sm" id="seller-prod-specs" rows="2"></textarea>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Stok (ədəd)</label>
+                            <input type="number" min="0" step="1" class="form-control form-control-sm" id="seller-prod-stock" value="0" />
+                        </div>
+                        <button type="submit" class="btn btn-success btn-sm w-100 mt-1" id="seller-product-submit-btn">
+                            Yadda saxla
+                        </button>
+                    </form>
+
+                    <div class="mt-3">
+                        <h6>Məhsullarım</h6>
+                        <div id="seller-products-list" style="max-height:260px; overflow-y:auto;"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(wrapper);
+
+        const style = document.createElement("style");
+        style.textContent = `
+            #seller-panel {
+                position: fixed;
+                inset: 0;
+                z-index: 1200;
+                display: none;
+            }
+            #seller-overlay {
+                position: absolute;
+                inset: 0;
+                background: rgba(15,23,42,0.85);
+            }
+            #seller-content {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: #020617;
+                border-radius: 18px;
+                border: 1px solid rgba(55,65,81,0.9);
+                padding: 16px 16px 14px;
+                width: 95%;
+                max-width: 720px;
+                max-height: 90vh;
+                overflow-y: auto;
+                box-shadow: 0 20px 60px rgba(15,23,42,1);
+                color: #e5e7eb;
+            }
+            .seller-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 8px;
+                border-bottom: 1px solid rgba(55,65,81,0.9);
+                padding-bottom: 6px;
+            }
+            .seller-header h3 {
+                font-size: 18px;
+                margin: 0;
+            }
+            #seller-close-btn {
+                background: none;
+                border: none;
+                font-size: 24px;
+                color: #e5e7eb;
+                cursor: pointer;
+            }
+            .seller-form .form-label {
+                font-size: 12px;
+                margin-bottom: 2px;
+            }
+            .seller-form input,
+            .seller-form select,
+            .seller-form textarea {
+                background-color: #020617;
+                border: 1px solid rgba(55,65,81,0.9);
+                color: #e5e7eb;
+                font-size: 13px;
+            }
+            .seller-form input::placeholder,
+            .seller-form textarea::placeholder {
+                color: #6b7280;
+            }
+            #seller-info {
+                font-size: 13px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            #seller-products-list .seller-product-item {
+                border: 1px solid rgba(55,65,81,0.9);
+                border-radius: 10px;
+                padding: 8px;
+                margin-bottom: 6px;
+                background: #020617;
+                font-size: 13px;
+            }
+            #seller-products-list .seller-product-item-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            #seller-products-list .seller-product-actions button {
+                font-size: 11px;
+                padding: 2px 8px;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Event-lər
+        document.getElementById("seller-close-btn").addEventListener("click", closeSellerPanel);
+        document.getElementById("seller-overlay").addEventListener("click", closeSellerPanel);
+
+        document.getElementById("seller-tab-login").addEventListener("click", () => {
+            showSellerAuthTab("login");
+        });
+        document.getElementById("seller-tab-register").addEventListener("click", () => {
+            showSellerAuthTab("register");
+        });
+
+        document.getElementById("seller-login-form").addEventListener("submit", handleSellerLogin);
+        document.getElementById("seller-register-form").addEventListener("submit", handleSellerRegister);
+        document.getElementById("seller-product-form").addEventListener("submit", handleSellerProductSubmit);
+    }
+
+    function openSellerPanel() {
+        createSellerPanel();
+        const panel = document.getElementById("seller-panel");
+        const current = getCurrentSeller();
+        if (current) {
+            showSellerDashboard();
+        } else {
+            showSellerAuth();
+        }
+        panel.style.display = "block";
+    }
+
+    function closeSellerPanel() {
+        const panel = document.getElementById("seller-panel");
+        if (panel) panel.style.display = "none";
+    }
+
+    function showSellerAuth() {
+        const auth = document.getElementById("seller-auth-section");
+        const dash = document.getElementById("seller-dashboard");
+        if (auth) auth.style.display = "block";
+        if (dash) dash.style.display = "none";
+        showSellerAuthTab("login");
+    }
+
+    function showSellerDashboard() {
+        const auth = document.getElementById("seller-auth-section");
+        const dash = document.getElementById("seller-dashboard");
+        if (auth) auth.style.display = "none";
+        if (dash) dash.style.display = "block";
+        renderSellerInfo();
+        renderSellerProducts();
+        resetSellerProductForm();
+    }
+
+    function showSellerAuthTab(tab) {
+        const loginForm = document.getElementById("seller-login-form");
+        const regForm = document.getElementById("seller-register-form");
+        const btnLogin = document.getElementById("seller-tab-login");
+        const btnReg = document.getElementById("seller-tab-register");
+        if (!loginForm || !regForm || !btnLogin || !btnReg) return;
+
+        if (tab === "login") {
+            loginForm.style.display = "block";
+            regForm.style.display = "none";
+            btnLogin.classList.add("btn-light");
+            btnLogin.classList.remove("btn-outline-light");
+            btnReg.classList.remove("btn-light");
+            btnReg.classList.add("btn-outline-light");
+        } else {
+            loginForm.style.display = "none";
+            regForm.style.display = "block";
+            btnReg.classList.add("btn-light");
+            btnReg.classList.remove("btn-outline-light");
+            btnLogin.classList.remove("btn-light");
+            btnLogin.classList.add("btn-outline-light");
+        }
+    }
+
+    function handleSellerRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById("seller-reg-name").value.trim();
+        const shop = document.getElementById("seller-reg-shop").value.trim();
+        const email = document.getElementById("seller-reg-email").value.trim().toLowerCase();
+        const password = document.getElementById("seller-reg-password").value;
+
+        if (!name || !shop || !email || !password) {
+            alert("Bütün xanaları doldurun.");
+            return;
+        }
+
+        const sellers = getSellers();
+        if (sellers.some(s => s.email === email)) {
+            alert("Bu email ilə satıcı artıq mövcuddur.");
+            return;
+        }
+
+        const id = "seller-" + Date.now();
+        sellers.push({ id, name, shop, email, password });
+        saveSellers(sellers);
+        setCurrentSellerId(id);
+
+        alert("Satıcı qeydiyyatı tamamlandı. Panelə yönləndirilirsiniz.");
+        showSellerDashboard();
+    }
+
+    function handleSellerLogin(e) {
+        e.preventDefault();
+        const email = document.getElementById("seller-login-email").value.trim().toLowerCase();
+        const password = document.getElementById("seller-login-password").value;
+
+        const sellers = getSellers();
+        const found = sellers.find(s => s.email === email && s.password === password);
+        if (!found) {
+            alert("Email və ya şifrə yanlışdır.");
+            return;
+        }
+
+        setCurrentSellerId(found.id);
+        alert("Xoş gəldiniz, " + found.shop + "!");
+        showSellerDashboard();
+    }
+
+    function sellerLogout() {
+        setCurrentSellerId(null);
+        showSellerAuth();
+    }
+
+    function renderSellerInfo() {
+        const info = document.getElementById("seller-info");
+        const seller = getCurrentSeller();
+        if (!info || !seller) return;
+
+        info.innerHTML = `
+            <div>
+                <div><strong>${seller.shop}</strong></div>
+                <div style="font-size:12px; opacity:.8;">Satıcı: ${seller.name} · ${seller.email}</div>
+            </div>
+            <button class="btn btn-outline-light btn-sm" onclick="sellerLogout()">Çıxış</button>
+        `;
+    }
+
+    function resetSellerProductForm() {
+        const form = document.getElementById("seller-product-form");
+        if (!form) return;
+        form.reset();
+        document.getElementById("seller-product-id").value = "";
+        const title = document.getElementById("seller-product-form-title");
+        const btn = document.getElementById("seller-product-submit-btn");
+        if (title) title.textContent = "Yeni məhsul əlavə et";
+        if (btn) btn.textContent = "Yadda saxla";
+    }
+
+    function handleSellerProductSubmit(e) {
+        e.preventDefault();
+        const seller = getCurrentSeller();
+        if (!seller) {
+            alert("Əvvəl satıcı kimi daxil olun.");
+            return;
+        }
+
+        const idField = document.getElementById("seller-product-id");
+        const nameField = document.getElementById("seller-prod-name");
+        const priceField = document.getElementById("seller-prod-price");
+        const catField = document.getElementById("seller-prod-category");
+        const imageField = document.getElementById("seller-prod-image");
+        const specsField = document.getElementById("seller-prod-specs");
+        const stockField = document.getElementById("seller-prod-stock");
+
+        const name = nameField.value.trim();
+        const price = parseFloat(priceField.value);
+        const category = catField.value;
+        const image = imageField.value.trim() || "https://via.placeholder.com/400x250?text=Məhsul";
+        const specs = specsField.value.trim() || "Satıcı tərəfindən əlavə olunmuş məhsul.";
+        const stock = parseInt(stockField.value || "0", 10);
+
+        if (!name || isNaN(price) || !category) {
+            alert("Ad, qiymət və kateqoriya mütləqdir.");
+            return;
+        }
+
+        let custom = getCustomProducts();
+        const existingId = idField.value ? parseInt(idField.value, 10) : null;
+
+        if (existingId) {
+            // redaktə
+            custom = custom.map(p => {
+                if (p.id === existingId) {
+                    return {
+                        ...p,
+                        name,
+                        price,
+                        category,
+                        image,
+                        specs,
+                        stock,
+                        sellerId: seller.id,
+                        sellerName: seller.shop
+                    };
+                }
+                return p;
+            });
+        } else {
+            // yeni məhsul
+            const newId = getNextProductId();
+            custom.push({
+                id: newId,
+                name,
+                price,
+                category,
+                image,
+                specs,
+                stock,
+                sellerId: seller.id,
+                sellerName: seller.shop
+            });
+        }
+
+        saveCustomProducts(custom);
+        alert("Məhsul yadda saxlanıldı.");
+        resetSellerProductForm();
+        renderSellerProducts();
+        renderProducts();
+        renderFeatured();
+    }
+
+    function renderSellerProducts() {
+        const listDiv = document.getElementById("seller-products-list");
+        const seller = getCurrentSeller();
+        if (!listDiv || !seller) return;
+
+        const custom = getCustomProducts().filter(p => p.sellerId === seller.id);
+        listDiv.innerHTML = "";
+
+        if (custom.length === 0) {
+            listDiv.innerHTML = `<div style="font-size:13px; opacity:.75;">Hələ məhsul əlavə etməmisiniz.</div>`;
+            return;
+        }
+
+        custom.forEach(p => {
+            const item = document.createElement("div");
+            item.className = "seller-product-item";
+            item.innerHTML = `
+                <div class="seller-product-item-header">
+                    <div>
+                        <strong>${p.name}</strong>
+                        <div style="font-size:12px; opacity:.8;">
+                            ${p.category} · $${p.price.toFixed(2)} · Stok: ${isNaN(p.stock) ? 0 : p.stock}
+                        </div>
+                    </div>
+                    <div class="seller-product-actions btn-group btn-group-sm">
+                        <button class="btn btn-outline-light" onclick="editSellerProduct(${p.id})">Dəyiş</button>
+                        <button class="btn btn-danger" onclick="deleteSellerProduct(${p.id})">Sil</button>
+                    </div>
+                </div>
+            `;
+            item.dataset.id = p.id;
+            listDiv.appendChild(item);
+        });
+    }
+
+    function editSellerProduct(id) {
+        const seller = getCurrentSeller();
+        if (!seller) return;
+        const product = getCustomProducts().find(p => p.id === id && p.sellerId === seller.id);
+        if (!product) return;
+
+        document.getElementById("seller-product-id").value = product.id;
+        document.getElementById("seller-prod-name").value = product.name;
+        document.getElementById("seller-prod-price").value = product.price;
+        document.getElementById("seller-prod-category").value = product.category;
+        document.getElementById("seller-prod-image").value = product.image;
+        document.getElementById("seller-prod-specs").value = product.specs || "";
+        document.getElementById("seller-prod-stock").value = product.stock || 0;
+
+        const title = document.getElementById("seller-product-form-title");
+        const btn = document.getElementById("seller-product-submit-btn");
+        if (title) title.textContent = "Məhsulu redaktə et";
+        if (btn) btn.textContent = "Yenilə";
+    }
+
+    function deleteSellerProduct(id) {
+        const seller = getCurrentSeller();
+        if (!seller) return;
+        if (!confirm("Bu məhsulu silmək istədiyinizə əminsiniz?")) return;
+
+        let custom = getCustomProducts();
+        custom = custom.filter(p => !(p.id === id && p.sellerId === seller.id));
+        saveCustomProducts(custom);
+        renderSellerProducts();
+        renderProducts();
+        renderFeatured();
+    }
+
+    // ---- Products səhifəsi ----
+    function renderProducts() {
+        const container = document.getElementById("products-container");
+        if (!container) return;
+
+        const searchInput = document.getElementById("search-input");
+        const categoryFilter = document.getElementById("category-filter");
+        const sortFilter = document.getElementById("sort-filter");
+
+        function applyFilters() {
+            const search = (searchInput?.value || "").toLowerCase();
+            const category = categoryFilter?.value || "all";
+            const sort = sortFilter?.value || "default";
+
+            let list = getAllProducts().filter(p => {
+                const matchSearch =
+                    p.name.toLowerCase().includes(search) ||
+                    p.category.toLowerCase().includes(search);
+                const matchCategory = category === "all" || p.category === category;
+                return matchSearch && matchCategory;
+            });
+
+            if (sort === "price-asc") {
+                list.sort((a, b) => a.price - b.price);
+            } else if (sort === "price-desc") {
+                list.sort((a, b) => b.price - a.price);
+            } else if (sort === "name-asc") {
+                list.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (sort === "name-desc") {
+                list.sort((a, b) => b.name.localeCompare(a.name));
+            }
+
+            container.innerHTML = "";
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center" style="opacity:.75; padding:20px 0;">
+                        Heç bir məhsul tapılmadı. Filtrləri dəyişməyi yoxla.
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach(p => {
+                const col = document.createElement("div");
+                col.className = "col-12 col-sm-6 col-lg-4";
+                col.innerHTML = `
+                    <div class="card shadow-sm mb-1" style="cursor: pointer;"
+                         onclick="openProductModal(${JSON.stringify(p).replace(/"/g, '&quot;')})">
+                        <img src="${p.image}"
+                             class="card-img-top"
+                             alt="${p.name}"
+                             onerror="this.src='https://via.placeholder.com/400x250?text=No+Image'">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h5 class="card-title mb-0">${p.name}</h5>
+                                <span class="badge-cat">${p.category}</span>
+                            </div>
+                            <p class="card-text mb-2">
+                                Qiymət: <strong>$${p.price}</strong>
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small style="opacity:.75;">${p.specs}</small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-1">
+                                <small style="opacity:.65;">
+                                    ${p.sellerName ? "Satıcı: " + p.sellerName : "Satıcı: Rəsmi PCStore"}
+                                </small>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <button class="btn btn-primary btn-sm"
+                                        onclick="event.stopPropagation(); addToCart(${p.id});">
+                                    Səbətə əlavə et
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(col);
+            });
+        }
+
+        if (searchInput) searchInput.addEventListener("input", applyFilters);
+        if (categoryFilter) categoryFilter.addEventListener("change", applyFilters);
+        if (sortFilter) sortFilter.addEventListener("change", applyFilters);
+
+        applyFilters();
+    }
+
+    function resetFilters() {
+        const searchInput = document.getElementById("search-input");
+        const categoryFilter = document.getElementById("category-filter");
+        const sortFilter = document.getElementById("sort-filter");
+
+        if (searchInput) searchInput.value = "";
+        if (categoryFilter) categoryFilter.value = "all";
+        if (sortFilter) sortFilter.value = "default";
+
+        renderProducts();
+    }
+
+    // ---- Ana səhifədə populyar məhsullar ----
+    function renderFeatured() {
+        const container = document.getElementById("featured-products");
+        if (!container) return;
+
+        const all = getAllProducts();
+        const featured = all.slice(0, 3);
+        container.innerHTML = "";
+        featured.forEach(p => {
+            const col = document.createElement("div");
+            col.className = "col-12 col-md-4";
+            col.innerHTML = `
+                <div class="card h-100" style="cursor: pointer;"
+                     onclick="openProductModal(${JSON.stringify(p).replace(/"/g, '&quot;')})">
+                    <div class="card-body py-2 px-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <div style="font-size:13px; font-weight:600;">${p.name}</div>
+                            <span class="badge-cat">${p.category}</span>
+                        </div>
+                        <div style="font-size:12px; opacity:.85;">
+                            ${p.specs}
+                        </div>
+                        <div class="mt-2" style="font-size:13px;">
+                            Qiymət: <strong>$${p.price}</strong>
+                        </div>
+                        <div class="mt-1" style="font-size:12px; opacity:.7;">
+                            ${p.sellerName ? "Satıcı: " + p.sellerName : "Satıcı: Rəsmi PCStore"}
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(col);
+        });
+    }
+
+    // ---- Başlanğıc ----
+    document.addEventListener("DOMContentLoaded", () => {
+        createDrawerCart();
+        createProductModal();
+        renderFeatured();
+        renderProducts();
+        updateCartCount();
+        updateCartSummary();
+
+        // Auth modalını hazırla
+        createAuthModal();
+        updateUserUI();
+
+        const currentUser = getCurrentUser();
+        if (!currentUser) {
+            // İlk dəfə girirsə – qeydiyyat tab-ı açıq olsun
+            openAuthModal("register");
+        }
+    });
+</script>
+
+</body>
+</html>
